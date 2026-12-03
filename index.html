@@ -250,6 +250,36 @@
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} }
+
+  /* ---- Gewinnspiel / giveaway ---- */
+  .gw-prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:0 auto}
+  .gw-prize{background:rgba(255,255,255,.04);border:1px solid rgba(200,162,74,.3);border-radius:20px;padding:34px 22px;text-align:center;transition:transform .2s,border-color .2s}
+  .gw-prize:hover{transform:translateY(-4px);border-color:var(--gold)}
+  .gw-prize.first{background:linear-gradient(135deg,rgba(200,162,74,.18),rgba(255,255,255,.03));border-color:rgba(200,162,74,.55)}
+  .gw-medal{font-size:46px;line-height:1}
+  .gw-rank{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
+  .gw-what{font-family:var(--disp);font-size:24px;letter-spacing:.02em;color:#fff;line-height:1.08}
+  .gw-how{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;max-width:960px;margin:40px auto 0}
+  .gw-steps{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:34px 32px}
+  .gw-steps h3{font-family:var(--disp);font-size:30px;letter-spacing:.03em;color:#fff;margin-bottom:18px}
+  .gw-step{display:flex;gap:14px;align-items:flex-start;padding:9px 0}
+  .gw-num{flex:0 0 32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1408;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:18px}
+  .gw-step p{color:#e9e9ee;font-size:15.5px;line-height:1.5}
+  .gw-tip{color:#b7b7c0;font-size:14px;margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.13);font-style:italic}
+  .gw-draw{background:linear-gradient(135deg,#17130a,#0d0d0f 70%);border:1px solid rgba(200,162,74,.4);border-radius:20px;padding:34px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .gw-date{font-family:var(--disp);font-size:56px;letter-spacing:.02em;color:var(--gold2);line-height:.9;margin:8px 0}
+  .gw-date small{display:block;font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.04em;color:#fff;margin-top:8px}
+  .gw-live{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:6px 0 14px}
+  .gw-dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:gwpulse 1.6s infinite}
+  @keyframes gwpulse{0%{box-shadow:0 0 0 0 rgba(192,42,42,.6)}70%{box-shadow:0 0 0 10px rgba(192,42,42,0)}100%{box-shadow:0 0 0 0 rgba(192,42,42,0)}}
+  .gw-draw p{color:#c9c9d1;font-size:14.5px;max-width:280px}
+  [dir="rtl"] .gw-steps{text-align:right}
+  [dir="rtl"] .gw-what,[dir="rtl"] .gw-steps h3,[dir="rtl"] .gw-date{font-family:'Cairo',sans-serif;font-weight:800;letter-spacing:0}
+  @media(max-width:900px){
+    .gw-prizes{grid-template-columns:1fr;max-width:420px}
+    .gw-how{grid-template-columns:1fr;max-width:520px}
+  }
+  @media(prefers-reduced-motion:reduce){ .gw-dot{animation:none} }
 </style>
 </head>
 <body>
@@ -261,6 +291,7 @@
       <span class="wm">KAMI'S CUT<small>BARBER SHOP · KÖLN</small></span>
     </a>
     <div class="nav-links">
+      <a href="#gewinnspiel" data-i18n="nav.gw" style="color:var(--gold2);font-weight:700">🎁 Gewinnspiel</a>
       <a href="#about" data-i18n="nav.about">Über uns</a>
       <a href="#services" data-i18n="nav.services">Leistungen</a>
       <a href="#work" data-i18n="nav.work">Unsere Arbeit</a>
@@ -282,6 +313,7 @@
 
 <div id="drawer">
   <div class="close" onclick="this.parentNode.classList.remove('open')">✕</div>
+  <a href="#gewinnspiel" data-i18n="nav.gw" style="color:var(--gold2)" onclick="document.getElementById('drawer').classList.remove('open')">🎁 Gewinnspiel</a>
   <a href="#about" data-i18n="nav.about" onclick="document.getElementById('drawer').classList.remove('open')">Über uns</a>
   <a href="#services" data-i18n="nav.services" onclick="document.getElementById('drawer').classList.remove('open')">Leistungen</a>
   <a href="#work" data-i18n="nav.work" onclick="document.getElementById('drawer').classList.remove('open')">Unsere Arbeit</a>
@@ -315,6 +347,48 @@
   </div>
   <div class="hero-scroll" aria-hidden="true"><div class="mouse"></div><div class="txt" data-i18n="hero.scroll">Scroll</div></div>
 </header>
+
+<section class="sec dark" id="gewinnspiel" style="background:linear-gradient(135deg,#17130a,#0d0d0f 65%)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" style="color:var(--gold2)" data-i18n="gw.eyebrow">🎁 Als Dankeschön für euren Support</span>
+      <h2 class="title" style="margin-top:12px" data-i18n="gw.h2">Großes Gewinnspiel</h2>
+      <p class="lead" data-i18n="gw.lead">Wir möchten euch etwas zurückgeben. Jeder Haarschnitt ist ein Los — und am 30.12. ziehen wir live drei Gewinner.</p>
+    </div>
+    <div class="gw-prizes">
+      <div class="gw-prize first">
+        <div class="gw-medal">🥇</div>
+        <div class="gw-rank" data-i18n="gw.p1r">1. Platz</div>
+        <div class="gw-what" data-i18n="gw.p1">Apple AirPods Max</div>
+      </div>
+      <div class="gw-prize">
+        <div class="gw-medal">🥈</div>
+        <div class="gw-rank" data-i18n="gw.p2r">2. Platz</div>
+        <div class="gw-what" data-i18n="gw.p2">50€ Kami's Cut Gutschein</div>
+      </div>
+      <div class="gw-prize">
+        <div class="gw-medal">🥉</div>
+        <div class="gw-rank" data-i18n="gw.p3r">3. Platz</div>
+        <div class="gw-what" data-i18n="gw.p3">Gratis Haarschnitt + 2 Produkte geschenkt</div>
+      </div>
+    </div>
+    <div class="gw-how">
+      <div class="gw-steps">
+        <h3 data-i18n="gw.howh">So einfach macht ihr mit</h3>
+        <div class="gw-step"><span class="gw-num">1</span><p data-i18n="gw.s1">Kommt vorbei und lasst euch die Haare schneiden.</p></div>
+        <div class="gw-step"><span class="gw-num">2</span><p data-i18n="gw.s2">Schreibt euren Namen auf einen Zettel.</p></div>
+        <div class="gw-step"><span class="gw-num">3</span><p data-i18n="gw.s3">Werft den Zettel in unseren Lostopf.</p></div>
+        <p class="gw-tip" data-i18n="gw.tip">Jeder Haarschnitt zählt als ein Los — je öfter ihr kommt, desto höher eure Gewinnchancen.</p>
+      </div>
+      <div class="gw-draw">
+        <span class="eyebrow" style="color:var(--gold2)" data-i18n="gw.drawk">Die Auslosung</span>
+        <div class="gw-date" data-i18n="gw.date">30.12.<small>um 20:00 Uhr</small></div>
+        <div class="gw-live"><span class="gw-dot"></span><span data-i18n="gw.live">LIVE auf Instagram</span></div>
+        <p data-i18n="gw.drawp">Wir ziehen live drei glückliche Gewinner. Seid dabei!</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="sec" id="about">
   <div class="wrap about">
@@ -498,6 +572,7 @@
       <div class="foot-links">
         <div class="col">
           <h5 data-i18n="footer.menu">Menü</h5>
+          <a href="#gewinnspiel" data-i18n="nav.gw">🎁 Gewinnspiel</a>
           <a href="#about" data-i18n="nav.about">Über uns</a>
           <a href="#services" data-i18n="nav.services">Leistungen</a>
           <a href="#work" data-i18n="nav.work">Unsere Arbeit</a>
@@ -535,6 +610,13 @@ const I18N = {
   de:{},
   en:{
     "nav.about":"About","nav.services":"Services","nav.gallery":"Gallery","nav.contact":"Contact","nav.cta":"Message us on WhatsApp",
+    "nav.gw":"🎁 Giveaway",
+    "gw.eyebrow":"🎁 A thank-you for your support","gw.h2":"Big Giveaway",
+    "gw.lead":"We want to give something back. Every haircut is one entry — and on Dec 30 we draw three winners live.",
+    "gw.p1r":"1st prize","gw.p1":"Apple AirPods Max","gw.p2r":"2nd prize","gw.p2":"50€ Kami's Cut voucher","gw.p3r":"3rd prize","gw.p3":"Free haircut + 2 products on us",
+    "gw.howh":"How to enter","gw.s1":"Come by and get your haircut.","gw.s2":"Write your name on a slip.","gw.s3":"Drop it into our raffle pot.",
+    "gw.tip":"Every haircut counts as one entry — the more you come, the higher your chances.",
+    "gw.drawk":"The draw","gw.date":"Dec 30<small>at 8:00 pm</small>","gw.live":"LIVE on Instagram","gw.drawp":"We'll draw three lucky winners live. Be there!",
     "hero.pill":"Now open · Walk-in, no appointment","hero.tag":"The barber you can trust",
     "hero.sub":"A modern barbershop on Dasselstraße. Precise haircuts, clean fades, beard care and the classic shave — in a stylish studio in the heart of Köln.",
     "hero.btnwa":"💈 Message us on WhatsApp","hero.btncall":"Call: 0176 62082034","hero.m1":"Mon–Fri 9am–7pm","hero.m2":"Dasselstraße 70, Köln","hero.m3":"No appointment — just walk in",
@@ -562,6 +644,13 @@ const I18N = {
   },
   ar:{
     "nav.about":"من نحن","nav.services":"الخدمات","nav.gallery":"المعرض","nav.contact":"تواصل","nav.cta":"راسلنا على واتساب",
+    "nav.gw":"🎁 السحب",
+    "gw.eyebrow":"🎁 شكراً لدعمكم","gw.h2":"سحب كبير",
+    "gw.lead":"نريد أن نردّ لكم الجميل. كل قصّة شعر = فرصة واحدة — وفي ٣٠ ديسمبر نسحب ثلاثة فائزين مباشرةً.",
+    "gw.p1r":"الجائزة الأولى","gw.p1":"Apple AirPods Max","gw.p2r":"الجائزة الثانية","gw.p2":"قسيمة Kami's Cut بـ ٥٠€","gw.p3r":"الجائزة الثالثة","gw.p3":"قصّة شعر مجانية + منتجان هدية",
+    "gw.howh":"كيف تشارك","gw.s1":"تعال واحصل على قصّتك.","gw.s2":"اكتب اسمك على ورقة.","gw.s3":"ضعها في وعاء السحب.",
+    "gw.tip":"كل قصّة شعر = فرصة واحدة — كلما زرتنا أكثر، زادت فرصك.",
+    "gw.drawk":"السحب","gw.date":"٣٠ ديسمبر<small>الساعة ٨:٠٠ مساءً</small>","gw.live":"مباشر على إنستغرام","gw.drawp":"سنسحب ثلاثة فائزين محظوظين مباشرةً. كن معنا!",
     "hero.pill":"افتتاح جديد · بدون موعد","hero.tag":"حلاقك الموثوق",
     "hero.sub":"صالون حلاقة عصري في شارع داسيلشتراسه. قصّات دقيقة، تدرّج ناعم، عناية باللحية وحلاقة كلاسيكية — في استوديو أنيق في قلب كولونيا.",
     "hero.btnwa":"💈 راسلنا على واتساب","hero.btncall":"اتصل: 0176 62082034","hero.m1":"الاثنين–الجمعة ٩–١٩","hero.m2":"داسيلشتراسه ٧٠، كولونيا","hero.m3":"بدون موعد — تفضّل مباشرةً",
